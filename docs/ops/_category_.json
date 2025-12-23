@@ -1,0 +1,10 @@
+{
+  "label": "发布与导入",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "发布与导入",
+    "description": "将本地 Markdown 文档稳定转换为在线文档站点的工作流与规范。",
+    "slug": "/ops"
+  }
+}

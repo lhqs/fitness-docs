@@ -1,0 +1,17 @@
+# 健身减肥完全指南 - Robots.txt
+# 网站：https://docs.fitness.ninthfeast.com
+# 作者：lhqs (lhqs1314@gmail.com)
+
+User-agent: *
+Allow: /
+
+# 优先抓取主要页面
+Allow: /docs/
+Allow: /docs/handbook/
+
+# Sitemap
+Sitemap: https://docs.fitness.ninthfeast.com/sitemap.xml
+
+# 搜索引擎优化说明
+# 本站包含健身减肥相关专业知识内容
+# 包括：理论基础、饮食管理、训练体系、部位训练、特定人群方案、进阶专题

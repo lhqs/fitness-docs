@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Mono:wght@400;600&display=swap');
+
+:root {
+  --ifm-color-primary: #ff5a3c;
+  --ifm-color-primary-dark: #e04f35;
+  --ifm-color-primary-darker: #d24a31;
+  --ifm-color-primary-darkest: #b43f2a;
+  --ifm-color-primary-light: #ff765c;
+  --ifm-color-primary-lighter: #ff846d;
+  --ifm-color-primary-lightest: #ffb09b;
+  --ifm-color-emphasis-0: #ffffff;
+  --ifm-color-emphasis-100: #f7f2ec;
+  --ifm-color-emphasis-200: #e9e2d9;
+  --ifm-color-emphasis-300: #d2c8bc;
+  --ifm-color-emphasis-700: #5a544d;
+  --ifm-color-emphasis-900: #1c1916;
+  --ifm-background-color: #f8f2ea;
+  --ifm-font-family-base: 'Noto Sans SC', 'PingFang SC', 'Microsoft Yahei', sans-serif;
+  --ifm-heading-font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --ifm-font-family-monospace: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-code-font-size: 0.9rem;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 90, 60, 0.12);
+}
+
+body {
+  background: radial-gradient(circle at top left, rgba(255, 210, 111, 0.3), transparent 55%),
+    radial-gradient(circle at 20% 30%, rgba(37, 199, 172, 0.15), transparent 45%),
+    #f8f2ea;
+  color: var(--ifm-color-emphasis-900);
+}
+
+.navbar {
+  background: rgba(248, 242, 234, 0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(28, 25, 22, 0.06);
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.button--primary {
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  box-shadow: 0 12px 24px rgba(255, 90, 60, 0.25);
+}
+
+.button--outline.button--secondary {
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  border-color: rgba(28, 25, 22, 0.25);
+  color: var(--ifm-color-emphasis-900);
+}
+
+.footer {
+  border-top: 1px solid rgba(28, 25, 22, 0.08);
+}
+
+article h1,
+article h2,
+article h3,
+article h4 {
+  letter-spacing: -0.01em;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #ff8b6a;
+  --ifm-color-primary-dark: #ff7852;
+  --ifm-color-primary-darker: #ff6d44;
+  --ifm-color-primary-darkest: #e6532f;
+  --ifm-color-primary-light: #ffa085;
+  --ifm-color-primary-lighter: #ffad96;
+  --ifm-color-primary-lightest: #ffd0c2;
+  --ifm-background-color: #0f1214;
+  --ifm-color-emphasis-100: #1b2024;
+  --ifm-color-emphasis-200: #2a3036;
+  --ifm-color-emphasis-700: #a1a7ad;
+  --ifm-color-emphasis-900: #f6f3ef;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 138, 106, 0.2);
+}
+
+[data-theme='dark'] body {
+  background: radial-gradient(circle at top left, rgba(255, 138, 106, 0.18), transparent 60%),
+    radial-gradient(circle at 20% 30%, rgba(37, 199, 172, 0.18), transparent 45%),
+    #0f1214;
+}
+
+[data-theme='dark'] .navbar {
+  background: rgba(15, 18, 20, 0.9);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .button--outline.button--secondary {
+  border-color: rgba(246, 243, 239, 0.25);
+  color: #f6f3ef;
+}
