@@ -11,27 +11,80 @@ import styles from './index.module.css';
 const modules = [
   {
     title: '理论基础',
+    icon: '🧬',
     description: '从代谢、体测到目标设定，建立正确的减脂增肌逻辑。',
+    color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
   },
   {
     title: '饮食管理',
+    icon: '🥗',
     description: '减脂、增肌、配比、补剂与模板，搭建可执行饮食框架。',
+    color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
   },
   {
     title: '训练体系',
+    icon: '💪',
     description: '力量、有氧、HIIT、动作与计划，形成可复用训练路径。',
+    color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
   },
   {
     title: '部位塑形',
+    icon: '🎯',
     description: '腹胸背肩手臂臀腿，全身细分训练与拉伸体态。',
+    color: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
   },
   {
     title: '人群方案',
+    icon: '👥',
     description: '女性、男性、中年、学生党、上班族等差异化策略。',
+    color: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
   },
   {
     title: '进阶专题',
+    icon: '🚀',
     description: '平台期、恢复、心理建设、装备与工具全面覆盖。',
+    color: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+  },
+];
+
+const features = [
+  {
+    title: '50+ 专业章节',
+    description: '系统化覆盖健身减肥全领域知识',
+    stat: '50+',
+  },
+  {
+    title: '6 大核心模块',
+    description: '从理论到实践的完整学习路径',
+    stat: '6',
+  },
+  {
+    title: '多场景适配',
+    description: '8种人群的定制化解决方案',
+    stat: '8+',
+  },
+];
+
+const quickWins = [
+  {
+    title: '快速上手',
+    description: '新手可在1周内建立科学认知',
+    icon: '⚡',
+  },
+  {
+    title: '实用模板',
+    description: '饮食和训练计划可直接套用',
+    icon: '📋',
+  },
+  {
+    title: '持续更新',
+    description: '根据最新研究不断优化内容',
+    icon: '🔄',
+  },
+  {
+    title: '避坑指南',
+    description: '总结常见误区，少走弯路',
+    icon: '🛡️',
   },
 ];
 
@@ -169,20 +222,64 @@ export default function Home(): ReactNode {
         />
         <HomepageHeader />
         <main>
+        {/* Features Statistics */}
+        <section className={styles.featuresSection}>
+          <div className="container">
+            <div className={styles.featuresGrid}>
+              {features.map((feature) => (
+                <div key={feature.title} className={styles.featureCard}>
+                  <div className={styles.featureStat}>{feature.stat}</div>
+                  <Heading as="h3" className={styles.featureTitle}>{feature.title}</Heading>
+                  <p className={styles.featureDesc}>{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Modules Grid */}
         <section className={styles.section}>
           <div className="container">
-            <Heading as="h2" className={styles.sectionTitle}>
-              六大模块构建完整闭环
-            </Heading>
-            <p className={styles.sectionIntro}>
-              每个模块都是独立的行动清单，同时也是整体路径的一部分。
-            </p>
+            <div className={styles.sectionHeader}>
+              <Heading as="h2" className={styles.sectionTitle}>
+                六大模块构建完整闭环
+              </Heading>
+              <p className={styles.sectionIntro}>
+                每个模块都是独立的行动清单，同时也是整体路径的一部分
+              </p>
+            </div>
             <div className={styles.cardGrid}>
-              {modules.map((item) => (
-                <article key={item.title} className={styles.moduleCard}>
-                  <Heading as="h3">{item.title}</Heading>
-                  <p>{item.description}</p>
+              {modules.map((item, index) => (
+                <article key={item.title} className={styles.moduleCard} style={{'--module-index': index} as React.CSSProperties}>
+                  <div className={styles.moduleIcon} style={{background: item.color}}>
+                    {item.icon}
+                  </div>
+                  <Heading as="h3" className={styles.moduleTitle}>{item.title}</Heading>
+                  <p className={styles.moduleDesc}>{item.description}</p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Quick Wins */}
+        <section className={styles.quickWinsSection}>
+          <div className="container">
+            <div className={styles.sectionHeader}>
+              <Heading as="h2" className={styles.sectionTitle}>
+                为什么选择这个指南
+              </Heading>
+              <p className={styles.sectionIntro}>
+                不只是理论知识，更是可以立即行动的实践方案
+              </p>
+            </div>
+            <div className={styles.quickWinsGrid}>
+              {quickWins.map((item) => (
+                <div key={item.title} className={styles.quickWinCard}>
+                  <div className={styles.quickWinIcon}>{item.icon}</div>
+                  <Heading as="h4" className={styles.quickWinTitle}>{item.title}</Heading>
+                  <p className={styles.quickWinDesc}>{item.description}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -216,18 +313,54 @@ export default function Home(): ReactNode {
 
         <section className={styles.section}>
           <div className="container">
-            <Heading as="h2" className={styles.sectionTitle}>
-              适配不同阶段与人群
-            </Heading>
-            <p className={styles.sectionIntro}>
-              从新手到进阶，从女性塑形到中年健身，都有对应方案。
-            </p>
+            <div className={styles.sectionHeader}>
+              <Heading as="h2" className={styles.sectionTitle}>
+                适配不同阶段与人群
+              </Heading>
+              <p className={styles.sectionIntro}>
+                从新手到进阶，从女性塑形到中年健身，都有对应方案
+              </p>
+            </div>
             <div className={styles.pillGrid}>
               {audience.map((item) => (
                 <span key={item} className={styles.pill}>
                   {item}
                 </span>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className={styles.ctaSection}>
+          <div className="container">
+            <div className={styles.ctaCard}>
+              <div className={styles.ctaContent}>
+                <Heading as="h2" className={styles.ctaTitle}>
+                  开始你的健身之旅
+                </Heading>
+                <p className={styles.ctaDescription}>
+                  从今天开始，用科学的方法改变自己。系统化的知识体系，可执行的行动计划，陪你走向更好的自己。
+                </p>
+                <div className={styles.ctaActions}>
+                  <Link className="button button--primary button--lg" to="/docs/handbook/总览·健身减肥知识体系导航">
+                    立即开始学习
+                  </Link>
+                  <Link className="button button--outline button--secondary button--lg" to="/docs/handbook/新手小白入门路径">
+                    新手入门指南
+                  </Link>
+                </div>
+              </div>
+              <div className={styles.ctaStats}>
+                <div className={styles.ctaStat}>
+                  <div className={styles.ctaStatNumber}>4-12</div>
+                  <div className={styles.ctaStatLabel}>周见效</div>
+                </div>
+                <div className={styles.ctaStat}>
+                  <div className={styles.ctaStatNumber}>100%</div>
+                  <div className={styles.ctaStatLabel}>免费开放</div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
